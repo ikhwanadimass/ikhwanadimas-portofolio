@@ -1,0 +1,876 @@
+{
+  "entities": {
+    "PersonalProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PersonalProfile",
+      "type": "object",
+      "description": "Menyimpan informasi pribadi dan kontak utama pemilik portofolio, Ikhwan Adimas.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PersonalProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama lengkap pemilik portofolio."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Headline utama di bagian hero, menggambarkan persona."
+        },
+        "subTagline": {
+          "type": "string",
+          "description": "Sub-headline di bagian hero, melengkapi tagline utama."
+        },
+        "aboutSummary": {
+          "type": "string",
+          "description": "Ringkasan singkat tentang pemilik portofolio, digunakan di bagian 'About Me'. (Misal: 'aktif dalam berbagai organisasi sosial dan memerankan role penting dalam tim')"
+        },
+        "profilePictureUrl": {
+          "type": "string",
+          "description": "URL gambar profil pemilik portofolio.",
+          "format": "uri"
+        },
+        "cvDownloadUrl": {
+          "type": "string",
+          "description": "URL untuk mengunduh Curriculum Vitae (CV) pemilik portofolio.",
+          "format": "uri"
+        },
+        "email": {
+          "type": "string",
+          "description": "Alamat email utama pemilik portofolio untuk keperluan kontak. (Misal: saudaraikhwanadimas@gmail.com)",
+          "format": "email"
+        },
+        "location": {
+          "type": "string",
+          "description": "Lokasi geografis pemilik portofolio. (Misal: Kota Depok, Indonesia)"
+        },
+        "locationMapUrl": {
+          "type": "string",
+          "description": "URL tautan Google Maps untuk lokasi pemilik portofolio.",
+          "format": "uri"
+        },
+        "githubUrl": {
+          "type": "string",
+          "description": "URL profil GitHub pemilik portofolio.",
+          "format": "uri"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "description": "URL profil Instagram pemilik portofolio.",
+          "format": "uri"
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "description": "URL profil LinkedIn pemilik portofolio.",
+          "format": "uri"
+        },
+        "projectsCountDescription": {
+          "type": "string",
+          "description": "Deskripsi jumlah proyek yang telah dikerjakan, digunakan di bagian hero atau tentang. (Misal: 'jumlah proyek berjumalah 4+')"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "tagline",
+        "subTagline",
+        "aboutSummary",
+        "profilePictureUrl",
+        "cvDownloadUrl",
+        "email",
+        "location",
+        "locationMapUrl",
+        "githubUrl",
+        "instagramUrl",
+        "linkedinUrl",
+        "projectsCountDescription"
+      ]
+    },
+    "SkillCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SkillCategory",
+      "type": "object",
+      "description": "Mengelompokkan keahlian ke dalam kategori tertentu (misalnya, 'Developer', 'Desain', 'Perangkat Lunak').",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SkillCategory entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama kategori keahlian. (Misal: Developer, Desain, Perangkat Lunak)"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Urutan tampilan kategori keahlian."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "displayOrder"
+      ]
+    },
+    "Skill": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Skill",
+      "type": "object",
+      "description": "Mewakili keahlian individu dengan ikon dan referensi kategori keahlian.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Skill entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama keahlian. (Misal: HTML, Figma, VS Code)"
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "URL ke ikon atau gambar yang mewakili keahlian ini.",
+          "format": "uri"
+        },
+        "skillCategoryId": {
+          "type": "string",
+          "description": "Reference to SkillCategory. (Relationship: SkillCategory 1:N Skill)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "iconUrl",
+        "skillCategoryId"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Detail setiap proyek yang ditampilkan di portofolio.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Project entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul proyek."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Slug yang unik untuk URL proyek."
+        },
+        "type": {
+          "type": "string",
+          "description": "Tipe proyek. (Misal: Aplikasi Web, Paket Desain)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Deskripsi lengkap proyek."
+        },
+        "techStack": {
+          "type": "array",
+          "description": "Daftar teknologi atau stack yang digunakan dalam proyek.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "problemSolved": {
+          "type": "string",
+          "description": "Masalah yang berhasil diselesaikan oleh proyek ini."
+        },
+        "role": {
+          "type": "string",
+          "description": "Peran atau kontribusi dalam proyek ini."
+        },
+        "seoKeywords": {
+          "type": "array",
+          "description": "Kata kunci SEO terkait proyek untuk visibilitas mesin pencari.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "impactBullets": {
+          "type": "array",
+          "description": "Daftar poin-poin hasil atau dampak kunci dari proyek.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "URL gambar thumbnail proyek.",
+          "format": "uri"
+        },
+        "screenshots": {
+          "type": "array",
+          "description": "Daftar URL gambar tangkapan layar (screenshot) proyek.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "liveDemoUrl": {
+          "type": "string",
+          "description": "URL demo langsung proyek (opsional).",
+          "format": "uri"
+        },
+        "githubRepoUrl": {
+          "type": "string",
+          "description": "URL repositori GitHub proyek (opsional).",
+          "format": "uri"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Urutan tampilan proyek di galeri."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "type",
+        "description",
+        "techStack",
+        "problemSolved",
+        "role",
+        "seoKeywords",
+        "impactBullets",
+        "thumbnailUrl",
+        "screenshots",
+        "displayOrder"
+      ]
+    },
+    "Experience": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Experience",
+      "type": "object",
+      "description": "Detail setiap entri pengalaman profesional atau organisasi.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Experience entity."
+        },
+        "role": {
+          "type": "string",
+          "description": "Jabatan atau peran dalam pengalaman ini. (Misal: Software Developer, Event Specialist)"
+        },
+        "employer": {
+          "type": "string",
+          "description": "Nama perusahaan atau organisasi."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Tanggal mulai pengalaman.",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Tanggal berakhir pengalaman. Null jika sedang berlangsung ('sekarang').",
+          "format": "date"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Ringkasan singkat 2-3 kalimat mengenai pengalaman ini."
+        },
+        "blogPostId": {
+          "type": "string",
+          "description": "Reference to BlogPost for a more detailed article about this experience (optional). (Relationship: BlogPost 1:N Experience)"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "employer",
+        "startDate",
+        "summary"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Kumpulan testimoni atau ulasan dari klien atau kolega.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Testimonial entity."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nama pemberi testimoni."
+        },
+        "authorTitle": {
+          "type": "string",
+          "description": "Jabatan atau posisi pemberi testimoni. (Misal: CEO at Company X)"
+        },
+        "quote": {
+          "type": "string",
+          "description": "Isi kutipan testimoni."
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "description": "URL gambar avatar atau profil pemberi testimoni (opsional).",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "authorName",
+        "authorTitle",
+        "quote"
+      ]
+    },
+    "Tag": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Tag",
+      "type": "object",
+      "description": "Label atau kategori yang digunakan untuk mengelompokkan blog post atau proyek.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Tag entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama tag. (Misal: Pengembangan Web, Desain Grafis)"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "BlogPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BlogPost",
+      "type": "object",
+      "description": "Detail setiap artikel blog, termasuk postingan pengalaman panjang.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BlogPost entity."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Slug yang unik untuk URL artikel blog."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul artikel blog."
+        },
+        "publishDate": {
+          "type": "string",
+          "description": "Tanggal dan waktu publikasi artikel.",
+          "format": "date-time"
+        },
+        "featuredImageUrl": {
+          "type": "string",
+          "description": "URL gambar unggulan (featured image) artikel.",
+          "format": "uri"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Kutipan atau ringkasan singkat artikel."
+        },
+        "content": {
+          "type": "string",
+          "description": "Konten lengkap artikel dalam format Markdown atau MDX."
+        },
+        "tagIds": {
+          "type": "array",
+          "description": "References to Tags. (Relationship: Tag N:N BlogPost)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "publishDate",
+        "featuredImageUrl",
+        "excerpt",
+        "content",
+        "tagIds"
+      ]
+    },
+    "Education": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Education",
+      "type": "object",
+      "description": "Detail setiap entri riwayat pendidikan akademis.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Education entity."
+        },
+        "institutionName": {
+          "type": "string",
+          "description": "Nama institusi pendidikan (universitas/sekolah)."
+        },
+        "degree": {
+          "type": "string",
+          "description": "Gelar atau jenjang pendidikan yang ditempuh. (Misal: Sarjana Teknik Informatika)"
+        },
+        "fieldOfStudy": {
+          "type": "string",
+          "description": "Bidang studi atau jurusan."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Tanggal mulai pendidikan.",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Tanggal berakhir pendidikan. Null jika sedang berlangsung ('sekarang').",
+          "format": "date"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL logo institusi pendidikan.",
+          "format": "uri"
+        },
+        "gpaOrAchievement": {
+          "type": "string",
+          "description": "Informasi IPK (Indeks Prestasi Kumulatif) atau capaian akademis lainnya (misal: 'Cum Laude')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Deskripsi tambahan mengenai pendidikan (opsional)."
+        }
+      },
+      "required": [
+        "id",
+        "institutionName",
+        "degree",
+        "fieldOfStudy",
+        "startDate",
+        "logoUrl",
+        "gpaOrAchievement"
+      ]
+    },
+    "Course": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Course",
+      "type": "object",
+      "description": "Detail setiap kursus profesional yang telah diselesaikan.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Course entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul kursus."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Penyedia kursus."
+        },
+        "completionDate": {
+          "type": "string",
+          "description": "Tanggal penyelesaian kursus.",
+          "format": "date"
+        },
+        "certificateUrl": {
+          "type": "string",
+          "description": "URL tautan ke sertifikat kursus (opsional).",
+          "format": "uri"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL logo penyedia kursus.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "provider",
+        "completionDate",
+        "logoUrl"
+      ]
+    },
+    "AwardCertification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AwardCertification",
+      "type": "object",
+      "description": "Detail setiap penghargaan atau sertifikasi yang diterima.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AwardCertification entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama penghargaan atau sertifikasi."
+        },
+        "issuingOrganization": {
+          "type": "string",
+          "description": "Organisasi yang memberikan penghargaan atau sertifikasi."
+        },
+        "issueDate": {
+          "type": "string",
+          "description": "Tanggal pemberian penghargaan atau sertifikasi.",
+          "format": "date"
+        },
+        "certificateUrl": {
+          "type": "string",
+          "description": "URL tautan ke sertifikat (opsional).",
+          "format": "uri"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL logo organisasi pemberi.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "issuingOrganization",
+        "issueDate",
+        "logoUrl"
+      ]
+    },
+    "Language": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Language",
+      "type": "object",
+      "description": "Daftar bahasa yang dikuasai dan tingkat kemahirannya.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Language entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama bahasa. (Misal: Bahasa Indonesia, English)"
+        },
+        "level": {
+          "type": "string",
+          "description": "Tingkat kemahiran bahasa. (Misal: Native, Intermediate, Advanced)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "level"
+      ]
+    },
+    "ContactSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactSubmission",
+      "type": "object",
+      "description": "Menyimpan data dari formulir kontak yang dikirimkan oleh pengunjung situs.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactSubmission entity."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Nama pengirim pesan."
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "Alamat email pengirim pesan untuk balasan (opsional, tergantung implementasi form).",
+          "format": "email"
+        },
+        "messageContent": {
+          "type": "string",
+          "description": "Isi pesan yang dikirimkan."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Tanggal dan waktu pengiriman pesan.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderName",
+        "messageContent",
+        "submissionDate"
+      ]
+    },
+    "Comment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Comment",
+      "type": "object",
+      "description": "Menyimpan komentar publik dari pengunjung situs, biasanya terkait dengan artikel blog.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Comment entity."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nama penulis komentar."
+        },
+        "authorEmail": {
+          "type": "string",
+          "description": "Alamat email penulis komentar (opsional, untuk moderasi atau balasan).",
+          "format": "email"
+        },
+        "commentText": {
+          "type": "string",
+          "description": "Isi teks komentar."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Tanggal dan waktu pengiriman komentar.",
+          "format": "date-time"
+        },
+        "isApproved": {
+          "type": "boolean",
+          "description": "Status persetujuan komentar (true jika sudah disetujui untuk ditampilkan)."
+        },
+        "blogPostId": {
+          "type": "string",
+          "description": "Reference to BlogPost, indicating which blog post this comment belongs to. (Relationship: BlogPost 1:N Comment)"
+        }
+      },
+      "required": [
+        "id",
+        "authorName",
+        "commentText",
+        "submissionDate",
+        "isApproved",
+        "blogPostId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/personalProfiles/{profileId}",
+        "definition": {
+          "entityName": "PersonalProfile",
+          "schema": {
+            "$ref": "#/backend/entities/PersonalProfile"
+          },
+          "description": "Menyimpan informasi pribadi dan kontak utama Ikhwan Adimas. Ini adalah koleksi singleton (satu dokumen saja) dengan ID yang konsisten (misalnya, 'ikhwanadimas'). Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio."
+        }
+      },
+      {
+        "path": "/skillCategories/{skillCategoryId}",
+        "definition": {
+          "entityName": "SkillCategory",
+          "schema": {
+            "$ref": "#/backend/entities/SkillCategory"
+          },
+          "description": "Mengelompokkan keahlian ke dalam kategori tertentu seperti 'Developer', 'Desain', 'Perangkat Lunak'. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "skillCategoryId",
+              "description": "ID unik untuk setiap kategori keahlian."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/skills/{skillId}",
+        "definition": {
+          "entityName": "Skill",
+          "schema": {
+            "$ref": "#/backend/entities/Skill"
+          },
+          "description": "Mewakili keahlian individu dengan ikon dan referensi ke kategori keahlian. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "skillId",
+              "description": "ID unik untuk setiap keahlian."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Detail setiap proyek yang ditampilkan di portofolio. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "ID unik untuk setiap proyek."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/experiences/{experienceId}",
+        "definition": {
+          "entityName": "Experience",
+          "schema": {
+            "$ref": "#/backend/entities/Experience"
+          },
+          "description": "Detail setiap entri pengalaman profesional atau organisasi. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "experienceId",
+              "description": "ID unik untuk setiap entri pengalaman."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Kumpulan testimoni atau ulasan dari klien atau kolega. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "testimonialId",
+              "description": "ID unik untuk setiap testimoni."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tags/{tagId}",
+        "definition": {
+          "entityName": "Tag",
+          "schema": {
+            "$ref": "#/backend/entities/Tag"
+          },
+          "description": "Label atau kategori yang digunakan untuk mengelompokkan blog post atau proyek. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "tagId",
+              "description": "ID unik untuk setiap tag."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/blogPosts/{blogPostId}",
+        "definition": {
+          "entityName": "BlogPost",
+          "schema": {
+            "$ref": "#/backend/entities/BlogPost"
+          },
+          "description": "Detail setiap artikel blog, termasuk postingan pengalaman panjang. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "blogPostId",
+              "description": "ID unik untuk setiap artikel blog."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/education/{educationId}",
+        "definition": {
+          "entityName": "Education",
+          "schema": {
+            "$ref": "#/backend/entities/Education"
+          },
+          "description": "Detail setiap entri riwayat pendidikan akademis. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "educationId",
+              "description": "ID unik untuk setiap entri pendidikan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/courses/{courseId}",
+        "definition": {
+          "entityName": "Course",
+          "schema": {
+            "$ref": "#/backend/entities/Course"
+          },
+          "description": "Detail setiap kursus profesional yang telah diselesaikan. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "courseId",
+              "description": "ID unik untuk setiap kursus."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/awardCertifications/{awardId}",
+        "definition": {
+          "entityName": "AwardCertification",
+          "schema": {
+            "$ref": "#/backend/entities/AwardCertification"
+          },
+          "description": "Detail setiap penghargaan atau sertifikasi yang diterima. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "awardId",
+              "description": "ID unik untuk setiap penghargaan atau sertifikasi."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/languages/{languageId}",
+        "definition": {
+          "entityName": "Language",
+          "schema": {
+            "$ref": "#/backend/entities/Language"
+          },
+          "description": "Daftar bahasa yang dikuasai dan tingkat kemahirannya. Dapat dibaca publik, hanya bisa ditulis oleh pemilik portofolio.",
+          "params": [
+            {
+              "name": "languageId",
+              "description": "ID unik untuk setiap bahasa."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contactSubmissions/{submissionId}",
+        "definition": {
+          "entityName": "ContactSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactSubmission"
+          },
+          "description": "Menyimpan data dari formulir kontak yang dikirimkan oleh pengunjung situs. Dapat ditulis oleh siapa saja (termasuk anonim), tetapi hanya dapat dibaca dan dikelola oleh pemilik portofolio untuk moderasi.",
+          "params": [
+            {
+              "name": "submissionId",
+              "description": "ID unik untuk setiap pengiriman formulir kontak."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/comments/{commentId}",
+        "definition": {
+          "entityName": "Comment",
+          "schema": {
+            "$ref": "#/backend/entities/Comment"
+          },
+          "description": "Menyimpan komentar publik dari pengunjung situs, biasanya terkait dengan artikel blog. Dapat ditulis oleh siapa saja (termasuk anonim) dengan status 'isApproved: false' secara default. Komentar yang telah disetujui (isApproved: true) dapat dibaca publik. Pemilik portofolio dapat membaca, menulis, dan memoderasi (mengubah status isApproved) semua komentar.",
+          "params": [
+            {
+              "name": "commentId",
+              "description": "ID unik untuk setiap komentar."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "Struktur data Firestore ini dirancang untuk portofolio personal Ikhwan Adimas, dengan fokus pada akses publik untuk membaca (public-read) dan akses privat untuk menulis (owner-write), serta fitur pengiriman kontak dan komentar yang dimoderasi. Desain ini secara ketat mematuhi prinsip **Authorization Independence** dan **QAPs (Rules are not Filters)** melalui strategi denormalisasi implisit dan segregasi struktural.\n\n1.  **Authorization Independence (Kemandirian Otorisasi):**\n    *   Sebagian besar koleksi (misalnya, `/personalProfiles`, `/projects`, `/blogPosts`) bersifat publik untuk dibaca dan hanya dapat ditulis oleh pemilik portofolio. Tidak ada ketergantungan otorisasi hierarkis antar dokumen. Akses 'owner-write' ditentukan dengan membandingkan `request.auth.uid` dengan UID pemilik yang dikenal (yang dapat diatur dalam aturan keamanan).\n    *   Untuk `ContactSubmission` dan `Comment`, tidak ada kebutuhan untuk `get()` dokumen induk untuk otorisasi. Dokumen `ContactSubmission` adalah top-level dan dapat ditulis secara anonim, tetapi hanya dapat dibaca/dikelola oleh pemilik. Dokumen `Comment` juga top-level, dapat ditulis secara anonim, dan dibaca publik *hanya jika* `isApproved` bernilai `true`. Pemilik memiliki akses baca/tulis penuh ke semua komentar.\n    *   Dengan demikian, setiap dokumen dapat diakses secara atomik tanpa perlu mengambil data dari dokumen lain, memastikan aturan keamanan sederhana dan performa yang optimal.\n\n2.  **QAPs (Query-Allowable Paths):**\n    *   **Segregasi Struktural:** Semua koleksi dirancang sebagai koleksi tingkat atas, memastikan bahwa semua dokumen dalam satu koleksi memiliki postur keamanan yang seragam. Ini memungkinkan operasi `list` yang aman dan efisien.\n    *   Untuk koleksi data publik (contoh: `/projects`, `/experiences`, `/blogPosts`), aturan keamanan akan mengizinkan `list` dan `get` untuk `read` oleh siapa pun. Karena seluruh isi koleksi ini dimaksudkan untuk dilihat publik, `list` dapat dilakukan tanpa filter tambahan di sisi aturan, sehingga memenuhi QAP.\n    *   Untuk koleksi `ContactSubmission`, operasi `list` hanya akan diizinkan untuk pemilik portofolio, karena ini adalah data privat.\n    *   Untuk koleksi `Comment`, aturan akan memungkinkan `list` dan `get` untuk `read` oleh publik *hanya jika* `comment.isApproved == true`. Hal ini memastikan bahwa hanya komentar yang telah disetujui yang dapat ditampilkan secara publik melalui kueri `list`, sementara pemilik tetap dapat `list` dan `get` semua komentar (termasuk yang belum disetujui) untuk tujuan moderasi. Ini adalah contoh penggunaan filter eksplisit dalam data (`isApproved`) yang secara efektif memenuhi QAP, karena kondisi filter diterapkan secara konsisten pada setiap dokumen dalam kueri `list`.\n\nStruktur ini mengedepankan kemudahan debugging karena aturan keamanan bersifat langsung dan tidak terbebani oleh logika pengambilan data yang kompleks. Penamaan koleksi yang semantik juga meningkatkan keterbacaan dan kejelasan maksud."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Muhammad Ikhwan Adimas Sunjani - Professional Profile",
+      "imageUrl": "/gambar1.jpg",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "pnj-logo",
+      "description": "Politeknik Negeri Jakarta Logo",
+      "imageUrl": "/logo_PoliteknikNegeriJakarta.png",
+      "imageHint": "university logo"
+    },
+    {
+      "id": "ma-hidayah-logo",
+      "description": "MA Al Hidayah Rawa Denok Logo",
+      "imageUrl": "/logo_MAAlHidayah.png",
+      "imageHint": "school logo"
+    },
+    {
+      "id": "project-bbc-design",
+      "description": "Bersih Bersama Cipayung Design",
+      "imageUrl": "/project/bbc-design.jpg",
+      "imageHint": "community design"
+    },
+    {
+      "id": "project-genre-design",
+      "description": "Genre Cipayung Design",
+      "imageUrl": "/project/genre-design.jpg",
+      "imageHint": "youth forum design"
+    },
+    {
+      "id": "project-logo",
+      "description": "Logo Project Collection",
+      "imageUrl": "/project/logo-project.jpg",
+      "imageHint": "logo branding"
+    },
+    {
+      "id": "project-bbc-video",
+      "description": "Bersih Bersama Cipayung Video",
+      "imageUrl": "/project/bbc-video.jpg",
+      "imageHint": "video production"
+    },
+    {
+      "id": "project-plan-video",
+      "description": "Plan Indonesia Video",
+      "imageUrl": "/project/plan-video.jpg",
+      "imageHint": "animation video"
+    },
+    {
+      "id": "project-bbc-web",
+      "description": "Bersih Bersama Cipayung Web",
+      "imageUrl": "/project/bbc-web.jpg",
+      "imageHint": "web development"
+    }
+  ]
+}

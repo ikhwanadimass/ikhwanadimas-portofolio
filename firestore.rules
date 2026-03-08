@@ -1,0 +1,122 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * PHIOLOSOPHY & DATA MODEL DOCUMENTATION
+     * 
+     * Core Philosophy:
+     * This ruleset implements a "Portfolio Owner" security model for the Ikhwan Adimas portfolio.
+     * It distinguishes between public-facing content (read-only for guests, write-only for the owner)
+     * and interaction-based content (Contact Submissions and Comments).
+     * 
+     * Data Structure:
+     * - The architecture uses a flat collection structure for performance and simplicity.
+     * - Public content includes: Profiles, Skills, Projects, Experiences, BlogPosts, etc.
+     * - Interaction content includes: ContactSubmissions (private to owner) and Comments (moderated public read).
+     */
+
+    // --- Helper Functions ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isPortfolioOwner() {
+      return isSignedIn() && request.auth.uid == 'OWNER_UID_HERE';
+    }
+
+    function isExistingPortfolioOwner() {
+      return isPortfolioOwner() && resource != null;
+    }
+
+    // --- Collection Rules ---
+
+    match /personalProfiles/{profileId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /skillCategories/{skillCategoryId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /skills/{skillId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner() && request.resource.data.skillCategoryId != null;
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /projects/{projectId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /experiences/{experienceId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /tags/{tagId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /blogPosts/{blogPostId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /education/{educationId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /courses/{courseId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /awardCertifications/{awardId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /languages/{languageId} {
+      allow get, list: if true;
+      allow create: if isPortfolioOwner();
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /contactSubmissions/{submissionId} {
+      allow get, list: if isPortfolioOwner();
+      allow create: if true;
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+
+    match /comments/{commentId} {
+      // allow listing approved comments for public, or all comments for the owner
+      allow get, list: if isPortfolioOwner() || resource.data.isApproved == true;
+      // allow creation by anyone, status is handled by client (auto-approved or not)
+      allow create: if true;
+      allow update, delete: if isExistingPortfolioOwner();
+    }
+  }
+}
